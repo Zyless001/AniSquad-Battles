@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniSquad Battles</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+
+<!--HEADER-->
+    <header>
+        <h1>AniSquad Battles</h1>
+        <nav>
+            <button id="arenaBtn">Arena</button>
+            <button id="shopBtn">Shop</button>
+            <button id="settingsBtn">Settings</button>
+        </nav>
+    </header>
+
+<!--Arena-->
+    <section id="arenaPage" class="page">
+<div class="arenaTop">
+    <button id="playBot">Player vs Bot</button>
+    <button id="playPlayer">Player vs Player</button>
+</div>
+
+<div class="board hidden" id="gameBoard">
+    <div class="playerBoard">
+        <h2>Player 1</h2>
+        <div class="cardGrid">
+            <button class="slot" id="p1captain" data-position="captain">
+                Captain
+            </button>
+            <button class="slot" id="p1tank" data-position="tank">
+                Tank
+            </button>
+            <button class="slot" id="p1support" data-position="support">
+                Support
+            </button>
+            <button class="slot" id="p1vice" data-position="vicecaptain">
+                Vice
+            </button>
+            <button class="slot" id="p1duelist" data-position="duelist">
+                Duelist
+            </button>
+            <button class="slot" id="p1traitor" data-position="traitor">
+                Traitor
+            </button>
+        </div>
+    </div>
+
+    <div class="centerArea">
+        <h2 id="turnText">
+            Player 1's Turn
+        </h2>
+        <div id="currentCard">
+            <img id="cardImage">
+            <h3 id="cardName">
+                Draw a Card
+            </h3>
+        </div>
+        <button id="drawButton">
+            DRAW
+        </button>
+    </div>
+
+    <div class="playerBoard">
+        <h2>Player 2</h2>
+        <div class="cardGrid">
+            <button class="slot" id="p2captain" data-position="captain">
+                Captain
+            </button>
+            <button class="slot" id="p2tank" data-position="tank">
+                Tank
+            </button>
+            <button class="slot" id="p2support" data-position="support">
+                Support
+            </button>
+            <button class="slot" id="p2vice" data-position="vicecaptain">
+                Vice
+            </button>
+            <button class="slot" id="p2duelist" data-position="duelist">
+                Duelist
+            </button>
+            <button class="slot" id="p2traitor" data-position="traitor">
+                Traitor
+            </button>
+        </div>
+    </div>
+</div>
+</section>
+
+   <!--Shop-->
+    <section id="shopPage" class="page hidden">
+        <h2>Shop</h2>
+        <h3>
+            Coins:
+            <span id="coinDisplay">0</span>
+        </h3>
+        <div id="shopContainer">
+        </div>
+    </section>
+
+   <!--Settings-->
+    <section id="settingsPage" class="page hidden">
+        <h2>Settings</h2>
+        <button id="exportSave">
+            Export Save
+        </button>
+        <button id="importSave">
+            Import Save
+        </button>
+        <input
+            type="file"
+            id="importFile"
+            accept=".json"
+            hidden
+        >
+        <button id="resetSave">
+            Reset Save
+        </button>
+    </section>
+</div>
+
+<!--Deck Selection Pop Up-->
+<div id="deckPopup" class="popup hidden">
+    <div class="popupBox">
+        <h2>Select Decks</h2>
+        <label>
+            Player 1
+            <select id="player1Deck">
+            </select>
+        </label>
+        <label>
+            Player 2
+            <select id="player2Deck">
+            </select>
+        </label>
+        <button id="startGame">
+            Start Match
+        </button>
+    </div>
+</div>
+
+<!--Results Pop Up-->
+<div id="resultPopup" class="popup hidden">
+    <div class="resultBox">
+        <h1 id="winnerText">
+            Winner
+        </h1>
+
+        <div class="winnerShowcase">
+            <div class="winnerSide" id="p1WinnerSide">
+                <img id="p1WinnerImage">
+                <h3>Player 1</h3>
+            </div>
+            <div class="vs">
+                VS
+            </div>
+            <div class="winnerSide" id="p2WinnerSide">
+                <img id="p2WinnerImage">
+                <h3>Player 2</h3>
+            </div>
+
+        </div>
+        <div id="results">
+        </div>
+        <button id="closeResults" class="specialButton">
+            Back
+        </button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

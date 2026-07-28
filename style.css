@@ -1,0 +1,977 @@
+/* GLOBAL */
+*{
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    color:white;
+    background:
+    radial-gradient(
+        circle at top,
+        #303852 0%,
+        #171b2d 50%,
+        #090b13 100%
+    );
+    display:flex;
+    justify-content:center;
+}
+
+/* GAME WINDOW */
+#game{
+    width:95%;
+    max-width:1300px;
+    height:92vh;
+    margin:25px auto;
+    padding:20px;
+    background:#1b1f2d;
+    border:
+    2px solid #3f4d6b;
+    border-radius:18px;
+    box-shadow:
+    0 0 30px rgba(0,0,0,.6),
+    inset 0 0 20px rgba(255,255,255,.03);
+    overflow-y:auto;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#252c3f;
+    padding:20px;
+    border-radius:14px;
+    margin-bottom:25px;
+}
+
+
+
+header h1{
+
+    margin:0;
+
+    font-size:40px;
+
+    color:#FFE27A;
+
+    text-shadow:
+    0 0 8px rgba(255,226,122,.3);
+
+}
+
+
+
+/*..........*/
+/* NAV */
+/*..........*/
+
+nav{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+
+nav button{
+
+    background:#39496d;
+
+    border:
+
+    2px solid #4f6ea7;
+
+    color:white;
+
+    padding:
+
+    12px 28px;
+
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+nav button:hover{
+
+    background:#50638f;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+/*..........*/
+/* GENERAL BUTTONS */
+/*..........*/
+
+.hidden{
+    display:none!important;
+}
+
+button{
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+.arenaTop button,
+.centerArea button,
+.popupBox button{
+
+    background:#39496d;
+
+    border:
+
+    2px solid #4f6ea7;
+
+
+    color:white;
+
+
+    padding:
+
+    14px 32px;
+
+
+    border-radius:10px;
+
+
+    font-size:16px;
+
+
+    transition:.2s;
+
+}
+
+
+.arenaTop button:hover,
+.centerArea button:hover,
+.popupBox button:hover{
+
+    background:#50638f;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+/*..........*/
+/* PAGES */
+/*..........*/
+
+.page{
+
+    padding:10px;
+
+}
+
+
+.hidden{
+
+    display:none!important;
+
+}
+
+
+
+/*..........*/
+/* ARENA */
+/*..........*/
+
+.arenaTop{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:35px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+
+.board{
+
+    display:grid;
+
+    grid-template-columns:
+
+    1fr 320px 1fr;
+
+
+    gap:25px;
+
+}
+
+
+
+
+/*..........*/
+/* PLAYER BOARD */
+/*..........*/
+
+.playerBoard{
+
+
+    background:#23293b;
+
+
+    border:
+
+    2px solid #3f4d6b;
+
+
+    border-radius:14px;
+
+
+    padding:20px;
+
+
+    box-shadow:
+
+    inset 0 0 15px rgba(0,0,0,.35);
+
+}
+
+
+
+.playerBoard h2{
+
+    text-align:center;
+
+    margin-top:0;
+
+    color:#FFE27A;
+
+}
+
+
+
+
+/*..........*/
+/* CARD GRID */
+/*..........*/
+
+.cardGrid{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+    gap:18px;
+
+
+}
+
+
+
+
+/*..........*/
+/* BOARD SPOTS */
+/*..........*/
+
+.slot{
+
+
+    height:130px;
+
+
+    background:#2b344d;
+
+
+    border:
+
+    2px solid #425173;
+
+
+    border-radius:15px;
+
+
+    color:white;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    flex-direction:column;
+
+
+    text-align:center;
+
+
+    transition:.2s;
+
+}
+
+
+
+.slot:hover{
+
+
+    background:#39496d;
+
+
+    border-color:#6fa9ff;
+
+
+}
+
+
+
+.slot.filled{
+
+
+    background:#364567;
+
+
+}
+
+
+
+.slot small{
+
+
+    color:#FFE27A;
+
+    margin-top:8px;
+
+}
+
+
+
+
+
+/*..........*/
+/* CENTER CARD */
+/*..........*/
+
+.centerArea{
+
+
+    background:#23293b;
+
+
+    border-radius:14px;
+
+
+    padding:20px;
+
+
+    border:
+
+    2px solid #3f4d6b;
+
+
+    text-align:center;
+
+
+}
+
+
+
+#turnText{
+
+    margin-top:0;
+
+    color:#FFE27A;
+
+}
+
+
+
+#currentCard{
+
+
+    height:300px;
+
+
+    background:#171b2d;
+
+
+    border:
+
+    2px solid #425173;
+
+
+    border-radius:15px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    flex-direction:column;
+
+
+    margin-bottom:25px;
+
+
+}
+
+
+
+#cardImage{
+
+    max-width:90%;
+
+    max-height:180px;
+
+}
+
+
+
+#cardName{
+
+    font-size:22px;
+
+}
+
+
+
+
+
+/*..........*/
+/* SHOP */
+/*..........*/
+
+#shopContainer{
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    flex-wrap:wrap;
+
+
+    gap:20px;
+
+
+}
+
+
+
+.shopPack{
+
+
+    width:260px;
+
+
+    padding:20px;
+
+
+    background:#2b344d;
+
+
+    border:
+
+    2px solid #425173;
+
+
+    border-radius:15px;
+
+
+    text-align:center;
+
+
+}
+
+.packImage{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:15px;
+    border:2px solid #425173;
+}
+
+/* POPUPS */
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.75);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+
+.popupBox{
+
+
+    width:420px;
+
+
+    padding:30px;
+
+
+    background:#23293b;
+
+
+    border:
+
+    2px solid #4f6ea7;
+
+
+    border-radius:18px;
+
+
+    text-align:center;
+
+
+}
+
+
+
+.popupBox select{
+
+
+    width:90%;
+
+
+    padding:12px;
+
+
+    margin:15px;
+
+
+    background:#171b2d;
+
+
+    color:white;
+
+
+    border:
+
+    1px solid #4f6ea7;
+
+
+    border-radius:8px;
+
+}
+
+
+
+
+
+/*..........*/
+/* SCROLLBAR */
+/*..........*/
+
+#game::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+
+#game::-webkit-scrollbar-thumb{
+
+    background:#4f6ea7;
+
+    border-radius:10px;
+
+}
+
+
+
+/*..........*/
+/* MOBILE */
+/*..........*/
+
+@media(max-width:900px){
+
+
+    #game{
+
+        width:95%;
+
+        height:auto;
+
+    }
+
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+    }
+
+
+    .board{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .cardGrid{
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+    }
+
+}
+
+/*..........*/
+/* PLACED CARD IMAGES */
+/*..........*/
+
+.slotImage{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:15px;
+
+    opacity:.75;
+
+}
+
+
+.slot{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.slotInfo{
+
+    position:relative;
+
+    z-index:2;
+
+    background:rgba(0,0,0,.65);
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+}
+
+
+
+.slotInfo strong{
+
+    display:block;
+
+}
+
+
+.slotInfo small{
+
+    color:#FFE27A;
+
+}
+
+
+
+/*..........*/
+/* RESULT SCREEN */
+/*..........*/
+
+.resultBox button{
+    margin-top:20px;
+}
+
+.resultBox{
+
+    width:700px;
+
+    max-width:90vw;
+
+    max-height:90vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+
+    padding:30px;
+
+
+    background:#23293b;
+
+
+    border:
+    2px solid #4f6ea7;
+
+
+    border-radius:18px;
+
+
+    text-align:center;
+
+
+    box-shadow:
+    0 0 40px rgba(0,0,0,.7);
+
+}
+
+
+
+#winnerText{
+
+    color:#FFE27A;
+
+    font-size:38px;
+
+}
+
+
+
+.winnerShowcase{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:35px;
+
+    margin:25px 0;
+
+}
+
+
+
+.winnerSide{
+
+    width:200px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    background:#2b344d;
+
+}
+
+
+
+.winnerSide{
+
+    border:3px solid #425173;
+
+    transition:.3s;
+
+}
+
+
+.winnerSide.winner{
+
+    border-color:#47b965;
+
+    box-shadow:
+    0 0 20px rgba(71,185,101,.5);
+
+}
+
+
+.winnerSide.loser{
+
+    border-color:#d85b5b;
+
+    box-shadow:
+    0 0 20px rgba(216,91,91,.5);
+
+}
+
+.winnerSide img{
+
+    width:150px;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+}
+
+
+
+.vs{
+
+    font-size:35px;
+
+    font-weight:bold;
+
+    color:#FFE27A;
+
+}
+
+
+
+#results{
+
+    background:#1b1f2d;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    flex:1;
+
+    min-height:100px;
+
+    max-height:250px;
+
+    overflow-y:auto;
+
+}
+
+/*..........*/
+/* SPECIAL BUTTONS */
+/*..........*/
+
+
+.specialButton,
+.buyButton,
+.ownedButton{
+
+    padding:12px 30px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:white;
+
+    border:2px solid;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+/* BACK BUTTON */
+
+.specialButton{
+
+    background:#39496d;
+
+    border-color:#6fa9ff;
+
+}
+
+
+.specialButton:hover{
+
+    background:#50638f;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* BUY BUTTON */
+
+.buyButton{
+
+    background:#3c8d5b;
+
+    border-color:#65d98a;
+
+}
+
+
+.buyButton:hover{
+
+    background:#4db872;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* OWNED BUTTON */
+
+.ownedButton{
+
+    background:#555;
+
+    border-color:#888;
+
+    cursor:default;
+
+}
+
+
+.ownedButton:hover{
+
+    transform:none;
+
+    background:#555;
+
+}
